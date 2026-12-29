@@ -1,0 +1,11 @@
+/btstack/
+/BookBT.zip
+/bookbt.koplugin/bookbt
+/bookbt.koplugin/*.log
+/bookbt.koplugin/state*
+/bookbt.koplugin/finished
+/bookbt.koplugin/formats.txt
+/bookbt.koplugin/stop
+/bookbt.koplugin/yes
+*.part
+__pycache__/
