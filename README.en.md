@@ -1,31 +1,56 @@
 # BookBT for KOReader
 
-[Download BookBT.zip](https://github.com/Floppy228/BookBT/releases/download/v2.0.1/BookBT.zip) · [Русская инструкция](README.md)
+Send books from Android to Kindle over Bluetooth using the standard Android share menu. No Wi-Fi, cloud account or companion app required.
 
-Receive a single document from Android over Bluetooth Object Push. No cloud account, Wi-Fi or companion app is required. The plugin UI is in Russian.
+**[Download BookBT.zip](https://github.com/Floppy228/BookBT/releases/download/v2.0.1/BookBT.zip)** · [Русская инструкция](README.md) · [Report an issue](https://github.com/Floppy228/BookBT/issues)
 
-## Before you install
+## Compatibility
 
-File transfer was tested on a Kindle Paperwhite 6 (12th generation) running firmware 5.20.1 and KOReader v2026.07.1. The 2.0.1 Bluetooth recovery changes were tested with simulations. Other devices are unverified. Requires an existing KOReader installation with access to the MediaTek controller at `/dev/stpbt` and the Kindle services `acsbtfd` and `btmanagerd`. ZenOS is optional.
+Book transfers have been tested on **Kindle Paperwhite 6 (12th generation)** with firmware 5.20.1 and KOReader v2026.07.1. Other models are unverified. The plugin interface is in Russian.
 
-BookBT pauses the system Bluetooth services during a session. Disconnect Bluetooth audio devices first. Back up important files. Do not connect USB until the session ends. If normal Bluetooth does not return, restart the Kindle.
+## Installation
 
-## Install and receive a book
+1. Download **BookBT.zip** above. It includes the executable. GitHub’s “Source code” archives are for developers.
+2. Exit KOReader and connect your Kindle to a computer via USB.
+3. Extract the archive and copy the entire `bookbt.koplugin` folder into `koreader/plugins/`. To update, replace the files in the existing folder.
+4. Safely eject the Kindle, turn on Bluetooth and launch KOReader.
 
-1. Download **BookBT.zip** from Releases. GitHub's automatic source archives do not include the ARM executable.
-2. Exit KOReader. Connect via USB and extract the folder into `koreader/plugins/`. Check for `koreader/plugins/bookbt.koplugin/main.lua`. To upgrade, replace the files in the same folder.
-3. Disconnect USB, switch on Bluetooth and wait for the switch to settle. Launch KOReader and choose **Tools → BookBT · Приём файлов → Начать**.
-4. On Android, select a book and choose **Share → Bluetooth → BookBT Kindle**. Compare both six-digit codes. Tap **Совпадает** only if they match and you initiated the transfer. **Отклонить** rejects the request.
-5. The panel shows progress and the file name. **Отменить приём** cancels the transfer. Wait for **Файл сохранён**, then open the **documents** folder. Refresh the file list if necessary.
+Check that `koreader/plugins/bookbt.koplugin/main.lua` exists.
 
-The receiver checks extensions registered by KOReader. Duplicate names get a number. The session ends after 150 seconds without data. Storage, filesystem and sender limits still apply. The 32-bit OBEX Length header can describe up to 4,294,967,295 bytes. Larger transfers have not been tested.
+## Send a book
+
+1. **On Kindle**, open KOReader’s top menu and tap the tools icon. Select **BookBT · Приём файлов → Начать** (Start).
+2. **On Android**, select one book and tap **Share → Bluetooth → BookBT Kindle**.
+3. Compare the pairing codes. Only if you initiated the transfer and the codes match, tap **Совпадает** (Match) and confirm on your phone.
+4. Wait for **Файл сохранён** (File saved). Open `documents` in KOReader. Start another session for the next book.
+
+The Kindle shows the file name and bytes received. A percentage bar appears when the sender supplies the file size. Tap **Отменить приём** to cancel.
+
+> Other Bluetooth devices are temporarily unavailable during a session. Leave Bluetooth on and USB disconnected until the session ends.
+
+## File support
+
+BookBT accepts extensions registered by your KOReader installation, including EPUB, FB2, PDF and DJVU. Files are saved without conversion. If `Book.epub` already exists, the new copy becomes `Book (1).epub`.
 
 ## Troubleshooting
 
-If the phone remembers an old pairing, forget BookBT Kindle and try again. Never toggle Bluetooth during a transfer. If ZenOS displays a power warning over a code, reject the request and retry after the session ends. If reporting an issue, review `bookbt.log` in the plugin directory for personal data before sharing it. To uninstall, exit KOReader and remove the plugin folder. Books in documents remain.
+| Problem | Solution |
+| --- | --- |
+| Missing menu entry | Check the path to `main.lua` and look for the file `bookbt` beside it. Restart KOReader. |
+| Kindle missing from device list | Forget **BookBT Kindle** on Android, start a new session and scan again. |
+| Hidden or mismatched code | Tap **Отклонить** (Reject). Wait for the session to end before retrying. |
+| Interrupted transfer | Check free space and resend. Sessions end after 150 seconds without incoming data. |
+| Missing book | Refresh `documents` and check the path in the save confirmation. |
+| Bluetooth unavailable after transfer | Restart the Kindle. |
 
-## Licensing
+Include your Kindle model, firmware, KOReader version and error message when reporting issues. Remove personal data from `koreader/plugins/bookbt.koplugin/bookbt.log` before sharing it.
 
-BookBT is independent and is not affiliated with or endorsed by Amazon. Kindle is referenced solely for compatibility. No Amazon firmware, jailbreak installer or DRM removal tool is included. Only transfer files you have permission to share.
+To uninstall, exit KOReader and delete `koreader/plugins/bookbt.koplugin`. Received books remain in `documents`.
 
-Original BookBT code is covered by the [MIT license](LICENSE). The supplied executable includes [BTstack](bookbt.koplugin/BTstack-LICENSE.txt) and is for personal, non-commercial use only. [miniz](bookbt.koplugin/miniz-LICENSE.txt) retains its own terms. See the [build instructions](README.md#сборка) for source builds.
+## License
+
+Original BookBT code uses the [MIT license](LICENSE). The supplied executable includes [BTstack](bookbt.koplugin/BTstack-LICENSE.txt) and is for personal, non-commercial use only. [miniz](bookbt.koplugin/miniz-LICENSE.txt) retains its own terms.
+
+BookBT is independent and is not affiliated with or endorsed by Amazon. Kindle is referenced solely for compatibility.
+
+[Build instructions and hardware requirements](BUILD.md)
